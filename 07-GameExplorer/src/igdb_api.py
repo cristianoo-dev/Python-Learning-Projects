@@ -249,6 +249,10 @@ def buscar_plataformas(token, client_id, ids_plataformas):
 
 def formatar_data(timestamp):
 
+    if isinstance(timestamp, bool) or not isinstance(timestamp, (int, float)):
+        print("O timestamp está em um formato inválido.")
+        return None
+
     try:
         data = datetime.fromtimestamp(timestamp, timezone.utc)
 
