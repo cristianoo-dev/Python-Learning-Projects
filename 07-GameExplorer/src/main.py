@@ -1,6 +1,8 @@
 import sys
 from auth import obter_credenciais, obter_token
 
+
+
 from igdb_api import (
     buscar_jogos,
     obter_detalhes_jogo,
@@ -17,74 +19,79 @@ def exibir_jogo(jogo):
     print(jogo["resumo"])
     print(f"Avaliação: {jogo['rating']}")
 
-# Obtém as credenciais da aplicação
-client_id, _ = obter_credenciais()
+def main():
 
-# Obtém o token necessário para acessar a API
-token = obter_token()
+    # Obtém as credenciais da aplicação
+    client_id, _ = obter_credenciais()
 
-if token is None:
-    print("Não foi possível autenticar na Twitch.")
-    sys.exit(1)
+    # Obtém o token necessário para acessar a API
+    token = obter_token()
 
-while True:
-    nome_jogo = input("Digite o nome do jogo: ").strip()
+    if token is None:
+        print("Não foi possível autenticar na Twitch.")
+        sys.exit(1)
 
-    if nome_jogo.lower() == "sair":
-        break
+    while True:
+        nome_jogo = input("Digite o nome do jogo: ").strip()
 
-    if not nome_jogo:
-        print("O nome do jogo não pode estar vazio.")
-        continue
+        if nome_jogo.lower() == "sair":
+            break
 
-    if len(nome_jogo) > 100:
-        print("O nome do jogo não pode ultrapassar 100 caracteres.")
-        continue
+        if not nome_jogo:
+            print("O nome do jogo não pode estar vazio.")
+            continue
 
-    resultados = buscar_jogos(token, client_id, nome_jogo)
+        if len(nome_jogo) > 100:
+            print("O nome do jogo não pode ultrapassar 100 caracteres.")
+            continue
 
-    if resultados is None:
-        print("Não foi possível realizar a busca.")
-        continue
+        resultados = buscar_jogos(token, client_id, nome_jogo)
 
-    if not resultados:
-        print("Jogo não encontrado.")
-        continue
+        if resultados is None:
+            print("Não foi possível realizar a busca.")
+            continue
 
-    for indice, jogo in enumerate(resultados, start=1):
-        print(indice, "-", jogo["name"])
+        if not resultados:
+            print("Jogo não encontrado.")
+            continue
 
-    try:
-        escolha = int(input("Escolha um jogo: "))
-    except ValueError:
-        print("Escolha inválida.")
-        continue
+        for indice, jogo in enumerate(resultados, start=1):
+            print(indice, "-", jogo["name"])
 
-    if escolha < 1 or escolha > len(resultados):
-        print("Escolha inválida.")
-        continue
+        try:
+            escolha = int(input("Escolha um jogo: "))
+        except ValueError:
+            print("Escolha inválida.")
+            continue
 
-    jogo_escolhido = resultados[escolha - 1]
-    jogo_id = jogo_escolhido["id"]
+        if escolha < 1 or escolha > len(resultados):
+            print("Escolha inválida.")
+            continue
 
-    detalhes_jogo = obter_detalhes_jogo(
-        token,
-        client_id,
-        jogo_id
-    )
+        jogo_escolhido = resultados[escolha - 1]
+        jogo_id = jogo_escolhido["id"]
 
-    if detalhes_jogo is None:
-        print("Não foi possível obter os detalhes do jogo.")
-        continue
+        detalhes_jogo = obter_detalhes_jogo(
+            token,
+            client_id,
+            jogo_id
+        )
 
-    jogo_preparado = preparar_jogo(
-        token,
-        client_id,
-        detalhes_jogo
-    )
+        if detalhes_jogo is None:
+            print("Não foi possível obter os detalhes do jogo.")
+            continue
 
-    if jogo_preparado is None:
-        print("Não foi possível preparar os dados do jogo.")
-        continue
+        jogo_preparado = preparar_jogo(
+            token,
+            client_id,
+            detalhes_jogo
+        )
 
-    exibir_jogo(jogo_preparado)
+        if jogo_preparado is None:
+            print("Não foi possível preparar os dados do jogo.")
+            continue
+
+        exibir_jogo(jogo_preparado)
+
+if __name__ == "__main__":
+    main()
