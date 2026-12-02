@@ -15,14 +15,20 @@ def obter_credenciais():
     return client_id, client_secret
 
 def obter_token():
-    if not client_id or not client_secret:
+
+    if (
+        not isinstance(client_id, str)
+        or not client_id.strip()
+        or not isinstance(client_secret, str)
+        or not client_secret.strip()
+    ):
         print("As credenciais da Twitch não foram configuradas.")
         return None
 
     # Dados necessários para autenticação da aplicação
     dados = {
-        "client_id": client_id,
-        "client_secret": client_secret,
+        "client_id": client_id.strip(),
+        "client_secret": client_secret.strip(),
         "grant_type": "client_credentials"
     }
 
