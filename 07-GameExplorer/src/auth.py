@@ -67,8 +67,8 @@ def obter_token():
 
     token = resposta.get("access_token")
 
-    if not isinstance(token, str) or not token:
+    if not isinstance(token, str) or not token.strip():
         print("A resposta da Twitch não contém um token de acesso válido.")
         return None
 
-    return token
+    return token.strip()
