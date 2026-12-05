@@ -178,6 +178,10 @@ def buscar_nomes(token, client_id, url, ids):
         print("Os IDs recebidos estão em um formato inválido.")
         return None
 
+    if len(ids) != len(set(ids)):
+        print("A lista de IDs contém valores duplicados.")
+        return None
+
     headers = criar_headers(token, client_id)
 
     if headers is None:
