@@ -212,6 +212,10 @@ def buscar_nomes(token, client_id, url, ids):
         print("Nenhum nome foi encontrado para os IDs informados.")
         return []
 
+    if len(dados) > len(ids):
+        print("A IGDB retornou mais registros do que o solicitado.")
+        return None
+
     if len(dados) < len(ids):
         print("Aviso: a IGDB retornou menos registros do que o solicitado.")
 
