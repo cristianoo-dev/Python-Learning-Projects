@@ -136,7 +136,7 @@ def buscar_detalhes_jogo(token, client_id, jogo_id):
 
     body = f'''
         where id = {jogo_id};
-        fields name, summary, first_release_date, rating, genres, platforms;
+        fields id, name, summary, first_release_date, rating, genres, platforms;
     '''
 
     response = fazer_requisicao(
@@ -161,6 +161,14 @@ def buscar_detalhes_jogo(token, client_id, jogo_id):
         print("Os detalhes do jogo não estão no formato esperado.")
         return None
 
+    if (
+        isinstance(dados[0].get("id"), bool)
+        or not isinstance(dados[0].get("id"), int)
+        or dados[0].get("id") != jogo_id
+):
+        print("O ID do jogo retornado pela IGDB não corresponde ao solicitado.")
+        return None
+    
     return dados[0]
 
 def buscar_nomes(token, client_id, url, ids):
