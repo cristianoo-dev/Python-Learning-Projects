@@ -199,7 +199,7 @@ def buscar_nomes(token, client_id, url, ids):
 
     body = f'''
         where id = ({ids_formatados});
-        fields name;
+        fields id, name;
     '''
 
     response = fazer_requisicao(
@@ -232,17 +232,26 @@ def buscar_nomes(token, client_id, url, ids):
         print("Aviso: a IGDB retornou menos registros do que o solicitado.")
 
     nomes = []
+    ids_retornados = []
 
     for item in dados:
         if (
             not isinstance(item, dict)
+            or isinstance(item.get("id"), bool)
+            or not isinstance(item.get("id"), int)
+            or item.get("id") <= 0
             or not isinstance(item.get("name"), str)
             or not item.get("name").strip()
         ):
             print("A resposta da IGDB não está no formato esperado.")
             return None
 
+        ids_retornados.append(item["id"])
         nomes.append(item["name"].strip())
+
+    if not set(ids_retornados).issubset(set(ids)):
+        print("A IGDB retornou IDs que não foram solicitados.")
+        return None
 
     return nomes
 
