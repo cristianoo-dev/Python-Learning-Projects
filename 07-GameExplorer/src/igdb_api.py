@@ -249,6 +249,10 @@ def buscar_nomes(token, client_id, url, ids):
         ids_retornados.append(item["id"])
         nomes.append(item["name"].strip())
 
+    if len(set(ids_retornados)) != len(ids_retornados):
+        print("A IGDB retornou IDs duplicados.")
+        return None
+
     if not set(ids_retornados).issubset(set(ids)):
         print("A IGDB retornou IDs que não foram solicitados.")
         return None
