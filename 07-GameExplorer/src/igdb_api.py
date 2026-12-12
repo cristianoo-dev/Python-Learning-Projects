@@ -232,7 +232,7 @@ def buscar_nomes(token, client_id, url, ids):
         print("A IGDB retornou menos registros do que o solicitado.")
         return None
 
-    nomes = []
+    nomes = {}
     ids_retornados = []
 
     for item in dados:
@@ -248,7 +248,7 @@ def buscar_nomes(token, client_id, url, ids):
             return None
 
         ids_retornados.append(item["id"])
-        nomes.append(item["name"].strip())
+        nomes[item["id"]] = item["name"].strip()
 
     if len(set(ids_retornados)) != len(ids_retornados):
         print("A IGDB retornou IDs duplicados.")
@@ -258,7 +258,7 @@ def buscar_nomes(token, client_id, url, ids):
         print("A IGDB retornou IDs que não foram solicitados.")
         return None
 
-    return nomes
+    return [nomes[id_item] for id_item in ids]
 
 def buscar_generos(token, client_id, ids_generos):
 
