@@ -1,7 +1,6 @@
 import sys
 from auth import obter_credenciais, obter_token
-
-
+from biblioteca import adicionar_jogo
 
 from igdb_api import (
     buscar_jogos,
@@ -92,6 +91,7 @@ def main():
             continue
 
         exibir_jogo(jogo_preparado)
+        print("Jogo adicionado à biblioteca!")
 
 if __name__ == "__main__":
     main()
