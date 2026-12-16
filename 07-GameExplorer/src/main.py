@@ -91,7 +91,15 @@ def main():
             continue
 
         exibir_jogo(jogo_preparado)
-        print("Jogo adicionado à biblioteca!")
+
+        resposta = input("\nDeseja adicionar este jogo à biblioteca? [S/N] ").strip().upper()
+
+        if resposta == "S":
+            print("Vamos cadastrar o jogo.")
+        elif resposta == "N":
+            print("Cadastro cancelado.")
+        else:
+            print("Opção inválida.")
 
 if __name__ == "__main__":
     main()
