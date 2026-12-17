@@ -95,7 +95,8 @@ def main():
         resposta = input("\nDeseja adicionar este jogo à biblioteca? [S/N] ").strip().upper()
 
         if resposta == "S":
-            print("Vamos cadastrar o jogo.")
+            adicionar_jogo(jogo_preparado)
+            print("Jogo adicionado à biblioteca com sucesso!")
         elif resposta == "N":
             print("Cadastro cancelado.")
         else:
