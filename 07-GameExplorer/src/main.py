@@ -18,6 +18,28 @@ def exibir_jogo(jogo):
     print(jogo["resumo"])
     print(f"Avaliação: {jogo['rating']}")
 
+def selecionar_status():
+
+    print("\nEscolha o status do jogo:")
+    print("1 - Quero Jogar")
+    print("2 - Jogando")
+    print("3 - Finalizado")
+    print("4 - Abandonado")
+
+    status = input("Digite uma opção: ")
+
+    if status == "1":
+        return "Quero Jogar"
+    elif status == "2":
+        return "Jogando"
+    elif status == "3":
+        return "Finalizado"
+    elif status == "4":
+        return "Abandonado"
+    else:
+        print("Opção inválida.")
+        return None
+
 def main():
 
     # Obtém as credenciais da aplicação
@@ -95,8 +117,16 @@ def main():
         resposta = input("\nDeseja adicionar este jogo à biblioteca? [S/N] ").strip().upper()
 
         if resposta == "S":
+            status = selecionar_status()
+
+            if status is None:
+                continue
+
+            jogo_preparado["status"] = status
+
             adicionar_jogo(jogo_preparado)
             print("Jogo adicionado à biblioteca com sucesso!")
+            
         elif resposta == "N":
             print("Cadastro cancelado.")
         else:
