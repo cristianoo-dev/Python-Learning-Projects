@@ -1,6 +1,6 @@
 import sys
 from auth import obter_credenciais, obter_token
-from biblioteca import adicionar_jogo
+from biblioteca import adicionar_jogo, listar_jogos
 
 from igdb_api import (
     buscar_jogos,
@@ -40,6 +40,16 @@ def selecionar_status():
         print("Opção inválida.")
         return None
 
+def exibir_menu():
+
+    print("\n===== GAME EXPLORER =====")
+    print("1 - Buscar jogo na IGDB")
+    print("2 - Listar jogos da biblioteca")
+    print("3 - Sair")
+
+    return input("Escolha uma opção: ")
+
+
 def main():
 
     # Obtém as credenciais da aplicação
@@ -53,84 +63,97 @@ def main():
         sys.exit(1)
 
     while True:
-        nome_jogo = input("Digite o nome do jogo: ").strip()
+        opcao = exibir_menu()
 
-        if nome_jogo.lower() == "sair":
-            break
+        if opcao == "1":
+            nome_jogo = input("Digite o nome do jogo: ").strip()
 
-        if not nome_jogo:
-            print("O nome do jogo não pode estar vazio.")
-            continue
-
-        if len(nome_jogo) > 100:
-            print("O nome do jogo não pode ultrapassar 100 caracteres.")
-            continue
-
-        resultados = buscar_jogos(token, client_id, nome_jogo)
-
-        if resultados is None:
-            print("Não foi possível realizar a busca.")
-            continue
-
-        if not resultados:
-            print("Jogo não encontrado.")
-            continue
-
-        for indice, jogo in enumerate(resultados, start=1):
-            print(indice, "-", jogo["name"])
-
-        try:
-            escolha = int(input("Escolha um jogo: "))
-        except ValueError:
-            print("Escolha inválida.")
-            continue
-
-        if escolha < 1 or escolha > len(resultados):
-            print("Escolha inválida.")
-            continue
-
-        jogo_escolhido = resultados[escolha - 1]
-        jogo_id = jogo_escolhido["id"]
-
-        detalhes_jogo = obter_detalhes_jogo(
-            token,
-            client_id,
-            jogo_id
-        )
-
-        if detalhes_jogo is None:
-            print("Não foi possível obter os detalhes do jogo.")
-            continue
-
-        jogo_preparado = preparar_jogo(
-            token,
-            client_id,
-            detalhes_jogo
-        )
-
-        if jogo_preparado is None:
-            print("Não foi possível preparar os dados do jogo.")
-            continue
-
-        exibir_jogo(jogo_preparado)
-
-        resposta = input("\nDeseja adicionar este jogo à biblioteca? [S/N] ").strip().upper()
-
-        if resposta == "S":
-            status = selecionar_status()
-
-            if status is None:
+            if not nome_jogo:
+                print("O nome do jogo não pode estar vazio.")
                 continue
 
-            jogo_preparado["status"] = status
+            if len(nome_jogo) > 100:
+                print("O nome do jogo não pode ultrapassar 100 caracteres.")
+                continue
 
-            adicionar_jogo(jogo_preparado)
-            print("Jogo adicionado à biblioteca com sucesso!")
-            
-        elif resposta == "N":
-            print("Cadastro cancelado.")
+            resultados = buscar_jogos(token, client_id, nome_jogo)
+
+            if resultados is None:
+                print("Não foi possível realizar a busca.")
+                continue
+
+            if not resultados:
+                print("Jogo não encontrado.")
+                continue
+
+            for indice, jogo in enumerate(resultados, start=1):
+                print(indice, "-", jogo["name"])
+
+            try:
+                escolha = int(input("Escolha um jogo: "))
+            except ValueError:
+                print("Escolha inválida.")
+                continue
+
+            if escolha < 1 or escolha > len(resultados):
+                print("Escolha inválida.")
+                continue
+
+            jogo_escolhido = resultados[escolha - 1]
+            jogo_id = jogo_escolhido["id"]
+
+            detalhes_jogo = obter_detalhes_jogo(
+                token,
+                client_id,
+                jogo_id
+            )
+
+            if detalhes_jogo is None:
+                print("Não foi possível obter os detalhes do jogo.")
+                continue
+
+            jogo_preparado = preparar_jogo(
+                token,
+                client_id,
+                detalhes_jogo
+            )
+
+            if jogo_preparado is None:
+                print("Não foi possível preparar os dados do jogo.")
+                continue
+
+            exibir_jogo(jogo_preparado)
+
+            resposta = input(
+                "\nDeseja adicionar este jogo à biblioteca? [S/N] "
+            ).strip().upper()
+
+            if resposta == "S":
+                status = selecionar_status()
+
+                if status is None:
+                    continue
+
+                jogo_preparado["status"] = status
+
+                adicionar_jogo(jogo_preparado)
+                print("Jogo adicionado à biblioteca com sucesso!")
+
+            elif resposta == "N":
+                print("Cadastro cancelado.")
+            else:
+                print("Opção inválida.")
+
+        elif opcao == "2":
+            listar_jogos()
+
+        elif opcao == "3":
+            print("Saindo do GameExplorer...")
+            break
+
         else:
             print("Opção inválida.")
 
+            
 if __name__ == "__main__":
     main()
