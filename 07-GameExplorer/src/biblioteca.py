@@ -15,3 +15,13 @@ def listar_jogos():
     for indice, jogo in enumerate(jogos, start=1):
         print(f"{indice} - {jogo['nome']} | Status: {jogo['status']}")
 
+def buscar_jogo(nome):
+
+    resultados = []
+
+    for jogo in jogos:
+        if nome.casefold() in jogo["nome"].casefold():
+            resultados.append(jogo)
+
+    return resultados
+

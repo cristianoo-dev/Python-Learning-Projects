@@ -1,6 +1,6 @@
 import sys
 from auth import obter_credenciais, obter_token
-from biblioteca import adicionar_jogo, listar_jogos
+from biblioteca import adicionar_jogo, listar_jogos, buscar_jogo
 
 from igdb_api import (
     buscar_jogos,
@@ -45,10 +45,10 @@ def exibir_menu():
     print("\n===== GAME EXPLORER =====")
     print("1 - Buscar jogo na IGDB")
     print("2 - Listar jogos da biblioteca")
-    print("3 - Sair")
+    print("3 - Buscar jogo na biblioteca")
+    print("4 - Sair")
 
     return input("Escolha uma opção: ")
-
 
 def main():
 
@@ -146,8 +146,26 @@ def main():
 
         elif opcao == "2":
             listar_jogos()
-
+            
         elif opcao == "3":
+            nome = input("Digite o nome do jogo que deseja buscar: ").strip()
+
+            if not nome:
+                print("O nome do jogo não pode estar vazio.")
+                continue
+
+            resultados = buscar_jogo(nome)
+
+            if not resultados:
+                print("Nenhum jogo encontrado na biblioteca.")
+                continue
+
+            print("\n===== RESULTADOS DA BUSCA =====")
+
+            for indice, jogo in enumerate(resultados, start=1):
+                print(f"{indice} - {jogo['nome']} | Status: {jogo['status']}")
+
+        elif opcao == "4":
             print("Saindo do GameExplorer...")
             break
 
