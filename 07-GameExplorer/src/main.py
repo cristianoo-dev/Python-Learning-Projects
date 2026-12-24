@@ -1,6 +1,6 @@
 import sys
 from auth import obter_credenciais, obter_token
-from biblioteca import adicionar_jogo, listar_jogos, buscar_jogo
+from biblioteca import adicionar_jogo, listar_jogos, buscar_jogo, alterar_status, obter_jogos
 
 from igdb_api import (
     buscar_jogos,
@@ -46,7 +46,8 @@ def exibir_menu():
     print("1 - Buscar jogo na IGDB")
     print("2 - Listar jogos da biblioteca")
     print("3 - Buscar jogo na biblioteca")
-    print("4 - Sair")
+    print("4 - Alterar status de um jogo")
+    print("5 - Sair")
 
     return input("Escolha uma opção: ")
 
@@ -166,12 +167,41 @@ def main():
                 print(f"{indice} - {jogo['nome']} | Status: {jogo['status']}")
 
         elif opcao == "4":
+            jogos_biblioteca = obter_jogos()
+
+            if not jogos_biblioteca:
+                print("Nenhum jogo cadastrado.")
+                continue
+
+            listar_jogos()
+
+            try:
+                escolha = int(input("Escolha o jogo: "))
+            except ValueError:
+                print("Escolha inválida.")
+                continue
+
+            if escolha < 1 or escolha > len(jogos_biblioteca):
+                print("Escolha inválida.")
+                continue
+
+            jogo_escolhido = jogos_biblioteca[escolha - 1]
+
+            novo_status = selecionar_status()
+
+            if novo_status is None:
+                continue
+
+            alterar_status(jogo_escolhido, novo_status)
+
+            print("Status do jogo atualizado com sucesso!")
+
+        elif opcao == "5":
             print("Saindo do GameExplorer...")
             break
 
         else:
             print("Opção inválida.")
 
-            
 if __name__ == "__main__":
     main()

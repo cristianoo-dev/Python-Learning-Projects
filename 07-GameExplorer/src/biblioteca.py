@@ -25,3 +25,11 @@ def buscar_jogo(nome):
 
     return resultados
 
+def alterar_status(jogo, novo_status):
+
+    jogo["status"] = novo_status
+
+    return True
+
+def obter_jogos():
+    return jogos
