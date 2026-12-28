@@ -1,6 +1,6 @@
 import sys
 from auth import obter_credenciais, obter_token
-from biblioteca import adicionar_jogo, listar_jogos, buscar_jogo, alterar_status, obter_jogos
+from biblioteca import adicionar_jogo, listar_jogos, buscar_jogo, alterar_status, obter_jogos, remover_jogo
 
 from igdb_api import (
     buscar_jogos,
@@ -47,7 +47,8 @@ def exibir_menu():
     print("2 - Listar jogos da biblioteca")
     print("3 - Buscar jogo na biblioteca")
     print("4 - Alterar status de um jogo")
-    print("5 - Sair")
+    print("5 - Remover jogo da biblioteca")
+    print("6 - Sair")
 
     return input("Escolha uma opção: ")
 
@@ -197,6 +198,41 @@ def main():
             print("Status do jogo atualizado com sucesso!")
 
         elif opcao == "5":
+            jogos_biblioteca = obter_jogos()
+
+            if not jogos_biblioteca:
+                print("Nenhum jogo cadastrado.")
+                continue
+
+            listar_jogos()
+
+            try:
+                escolha = int(input("Escolha o jogo que deseja remover: "))
+            except ValueError:
+                print("Escolha inválida.")
+                continue
+
+            if escolha < 1 or escolha > len(jogos_biblioteca):
+                print("Escolha inválida.")
+                continue
+
+            jogo_escolhido = jogos_biblioteca[escolha - 1]
+
+            resposta = input(
+                f"Deseja realmente remover {jogo_escolhido['nome']}? [S/N] "
+            ).strip().upper()
+
+            if resposta == "S":
+                remover_jogo(jogo_escolhido)
+                print("Jogo removido da biblioteca com sucesso!")
+
+            elif resposta == "N":
+                print("Remoção cancelada.")
+
+            else:
+                print("Opção inválida.")
+
+        elif opcao == "6":
             print("Saindo do GameExplorer...")
             break
 

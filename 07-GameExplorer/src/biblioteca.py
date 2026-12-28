@@ -33,3 +33,7 @@ def alterar_status(jogo, novo_status):
 
 def obter_jogos():
     return jogos
+
+def remover_jogo(jogo):
+    jogos.remove(jogo)
+    return True
