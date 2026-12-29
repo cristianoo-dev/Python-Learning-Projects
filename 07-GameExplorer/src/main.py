@@ -1,6 +1,6 @@
 import sys
 from auth import obter_credenciais, obter_token
-from biblioteca import adicionar_jogo, listar_jogos, buscar_jogo, alterar_status, obter_jogos, remover_jogo
+from biblioteca import adicionar_jogo, listar_jogos, buscar_jogo, alterar_status, obter_jogos, remover_jogo, carregar_biblioteca
 
 from igdb_api import (
     buscar_jogos,
@@ -53,6 +53,8 @@ def exibir_menu():
     return input("Escolha uma opção: ")
 
 def main():
+
+    carregar_biblioteca()
 
     # Obtém as credenciais da aplicação
     client_id, _ = obter_credenciais()
