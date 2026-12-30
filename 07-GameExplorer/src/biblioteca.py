@@ -49,9 +49,27 @@ def carregar_biblioteca():
     if not ARQUIVO_BIBLIOTECA.exists():
         return False
 
-    with open(ARQUIVO_BIBLIOTECA, "r", encoding="utf-8") as arquivo:
-        dados = json.load(arquivo)
+    try:
+        with open(ARQUIVO_BIBLIOTECA, "r", encoding="utf-8") as arquivo:
+            dados = json.load(arquivo)
+
+    except json.JSONDecodeError:
+        print("Erro: arquivo da biblioteca contém dados inválidos.")
+        return False
+
+    if not isinstance(dados, list):
+        print("Erro: formato da biblioteca inválido.")
+        return False
+
+    if not all(isinstance(jogo, dict) for jogo in dados):
+        print("Erro: dados dos jogos em formato inválido.")
+        return False
+
+    if not all("nome" in jogo and "status" in jogo for jogo in dados):
+        print("Erro: jogo sem campos obrigatórios.")
+        return False
 
     jogos.clear()
     jogos.extend(dados)
+
     return True
