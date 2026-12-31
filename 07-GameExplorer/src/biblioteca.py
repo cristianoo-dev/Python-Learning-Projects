@@ -69,6 +69,10 @@ def carregar_biblioteca():
         print("Erro: jogo sem campos obrigatórios.")
         return False
 
+    if not all(isinstance(jogo["nome"], str) and isinstance(jogo["status"], str) for jogo in dados):
+        print("Erro: nome e status devem ser textos.")
+        return False
+
     jogos.clear()
     jogos.extend(dados)
 
